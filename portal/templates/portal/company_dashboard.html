@@ -1,0 +1,48 @@
+{% extends 'portal/base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-12 text-center mb-4">
+    <h2 class="fw-bold text-dark">🏢 Company Dashboard</h2>
+    <p class="lead">Welcome, <strong>{{ profile.company_name|default:profile.user.username }}</strong></p>
+    <a class="btn btn-success shadow-sm px-4 py-2" href="{% url 'job_create' %}">
+      ➕ Post New Job
+    </a>
+  </div>
+</div>
+
+<div class="row">
+  <h4 class="mb-3">📌 Your Job Listings</h4>
+  {% for job in jobs %}
+    <div class="col-md-6 mb-4">
+      <div class="card h-100 border-0 shadow-lg hover-card">
+        <div class="card-body">
+          <h5 class="card-title fw-bold text-primary">{{ job.title }}</h5>
+          <p class="card-text text-muted">{{ job.description|truncatechars:150 }}</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <small class="text-muted">Posted on {{ job.created_at|date:"M d, Y" }}</small>
+            <a class="btn btn-outline-primary btn-sm" href="{% url 'view_applications' job.id %}">
+              👀 View Applications
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-md-12">
+      <div class="alert alert-warning text-center shadow-sm">
+        ⚠️ No jobs posted yet. Start by posting your first job!
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<style>
+  .hover-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .hover-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  }
+</style>
+{% endblock %}

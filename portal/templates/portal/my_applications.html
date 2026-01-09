@@ -1,0 +1,69 @@
+{% extends 'portal/base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-md-10">
+    <div class="card shadow-lg border-0">
+      <div class="card-header bg-success text-white text-center">
+        <h3 class="mb-0">📄 My Job Applications</h3>
+      </div>
+      <div class="card-body">
+        <table class="table table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Job</th>
+              <th>Company</th>
+              <th>Status</th>
+              <th>Applied At</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for app in applications %}
+              <tr>
+                <td class="fw-bold">{{ app.job.title }}</td>
+                <td>{{ app.job.company.company_name|default:app.job.company.user.username }}</td>
+                <td>
+                  {% if app.status == "Pending" %}
+                    <span class="badge bg-warning text-dark">⏳ Pending</span>
+                  {% elif app.status == "Approved" %}
+                    <span class="badge bg-success">✅ Approved</span>
+                  {% elif app.status == "Rejected" %}
+                    <span class="badge bg-danger">❌ Rejected</span>
+                  {% else %}
+                    <span class="badge bg-secondary">{{ app.status }}</span>
+                  {% endif %}
+                </td>
+                <td>{{ app.applied_at|date:"M d, Y H:i" }}</td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="4" class="text-center text-muted">🙁 You haven’t applied for any jobs yet.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .card {
+    border-radius: 15px;
+  }
+  .card-header {
+    border-radius: 15px 15px 0 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+  table {
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  tbody tr:hover {
+    background-color: #f1f9f6;
+    transition: 0.2s ease-in-out;
+  }
+</style>
+
+{% endblock %}

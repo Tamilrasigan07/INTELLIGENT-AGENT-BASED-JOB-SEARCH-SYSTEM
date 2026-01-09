@@ -1,0 +1,43 @@
+{% extends 'portal/base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-lg border-0">
+      <div class="card-header bg-primary text-white text-center">
+        <h3 class="mb-0">📝 Post a New Job</h3>
+      </div>
+      <div class="card-body p-4">
+        <form method="post">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <div class="text-center mt-3">
+            <button class="btn btn-success px-4 py-2">✅ Post Job</button>
+            <a href="{% url 'company_dashboard' %}" class="btn btn-outline-secondary px-4 py-2">↩ Back</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .card {
+    border-radius: 12px;
+  }
+  .card-header {
+    border-radius: 12px 12px 0 0;
+  }
+  form p {
+    margin-bottom: 1rem;
+  }
+  label {
+    font-weight: 600;
+    color: #333;
+  }
+  input, textarea, select {
+    border-radius: 8px !important;
+  }
+</style>
+
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'portal/base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card shadow-lg border-0 login-card">
+      <div class="card-header bg-primary text-white text-center">
+        <h3 class="mb-0">🔑 Login</h3>
+      </div>
+      <div class="card-body p-4">
+        <form method="post">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <div class="d-grid mt-3">
+            <button class="btn btn-success btn-lg">✅ Login</button>
+          </div>
+        </form>
+        <p class="text-center mt-3 text-muted">
+          Don’t have an account?  
+          <a href="{% url 'student_register' %}" class="text-success fw-bold">Student Register</a> |  
+          <a href="{% url 'company_register' %}" class="text-info fw-bold">Company Register</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .login-card {
+    border-radius: 15px;
+    background: #f9f9f9;
+  }
+  .card-header {
+    border-radius: 15px 15px 0 0;
+  }
+  form p {
+    margin-bottom: 1rem;
+  }
+  label {
+    font-weight: 600;
+    color: #333;
+  }
+  input {
+    border-radius: 8px !important;
+  }
+  .btn-success {
+    border-radius: 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+  .btn-success:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  }
+</style>
+
+{% endblock %}

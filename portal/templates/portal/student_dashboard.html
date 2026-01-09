@@ -1,0 +1,68 @@
+{% extends 'portal/base.html' %}
+{% block content %}
+
+<div class="row">
+  <div class="col-md-12 text-center mb-4">
+    <h2 class="fw-bold text-dark">🎓 Student Dashboard</h2>
+    <p class="lead">Welcome, <strong>{{ profile.user.username }}</strong> 
+      {% if profile.cgpa %}(CGPA: <span class="text-success fw-semibold">{{ profile.cgpa }}</span>){% endif %}
+    </p>
+    <a class="btn btn-info shadow-sm px-4 py-2 mb-3" href="{% url 'my_applications' %}">
+      📄 My Applications
+    </a>
+  </div>
+</div>
+
+<div class="row">
+  <h4 class="mb-3">📌 Available Jobs</h4>
+  {% for job in jobs %}
+    <div class="col-md-6 mb-4">
+      <div class="card shadow-lg border-0 job-card h-100">
+        <div class="card-body">
+          <h5 class="card-title text-primary fw-bold">{{ job.title }}</h5>
+          <h6 class="text-muted">🏢 {{ job.company.company_name|default:job.company.user.username }}</h6>
+          <hr>
+          <p>
+            🎯 <strong>Min CGPA:</strong> 
+            <span class="badge bg-warning text-dark">{{ job.min_cgpa }}</span>
+          </p>
+          <p>
+            💼 <strong>Experience Required:</strong> 
+            <span class="badge bg-info text-dark">{{ job.experience_required }}</span>
+          </p>
+          <div class="d-grid">
+            <a class="btn btn-success mt-2" href="{% url 'job_detail' job.id %}">🚀 View / Apply</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-md-12">
+      <div class="alert alert-warning text-center shadow-sm">
+        ⚠️ No jobs available at the moment.
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<style>
+  .job-card {
+    border-radius: 15px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .job-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  }
+  .btn-success {
+    border-radius: 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+  .btn-success:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  }
+</style>
+
+{% endblock %}

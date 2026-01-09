@@ -1,0 +1,75 @@
+{% extends 'portal/base.html' %}
+{% block content %}
+
+<div class="container">
+  <h2 class="fw-bold text-dark mb-4">📋 Applications for <span class="text-primary">{{ job.title }}</span></h2>
+
+  <div class="card shadow-lg border-0">
+    <div class="card-body">
+      <table class="table align-middle table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th>👨‍🎓 Student</th>
+            <th>📊 CGPA</th>
+            <th>📑 Resume</th>
+            <th>📌 Status</th>
+            <th>⚙️ Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for app in applications %}
+          <tr>
+            <td><strong>{{ app.student.user.username }}</strong></td>
+            <td>
+              <span class="badge bg-warning text-dark">{{ app.student.cgpa|default:"N/A" }}</span>
+            </td>
+            <td>
+              {% if app.student.resume %}
+                <a class="btn btn-sm btn-outline-primary" href="{{ app.student.resume.url }}" target="_blank">
+                  📥 Download
+                </a>
+              {% else %}
+                <span class="text-muted">No resume</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if app.status == "approved" %}
+                <span class="badge bg-success">✅ Approved</span>
+              {% elif app.status == "rejected" %}
+                <span class="badge bg-danger">❌ Rejected</span>
+              {% else %}
+                <span class="badge bg-secondary">⏳ Pending</span>
+              {% endif %}
+            </td>
+            <td>
+              <a class="btn btn-sm btn-success me-1" href="{% url 'update_application_status' app.id 'approved' %}">
+                ✔ Approve
+              </a>
+              <a class="btn btn-sm btn-danger" href="{% url 'update_application_status' app.id 'rejected' %}">
+                ✖ Reject
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="5" class="text-center text-muted">🚫 No applications yet</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<style>
+  .table-hover tbody tr:hover {
+    background-color: #f1f7ff;
+    transition: 0.3s;
+  }
+  .btn-success, .btn-danger {
+    border-radius: 20px;
+    padding: 5px 12px;
+  }
+</style>
+
+{% endblock %}

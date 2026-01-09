@@ -1,0 +1,61 @@
+{% extends 'portal/base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-lg border-0 job-card">
+      <div class="card-body p-4">
+        <h2 class="card-title text-primary fw-bold">{{ job.title }}</h2>
+        <h5 class="text-muted">🏢 Company: 
+          <span class="fw-semibold">{{ job.company.company_name|default:job.company.user.username }}</span>
+        </h5>
+        <hr>
+        <p class="mt-3"><strong>📄 Description:</strong></p>
+        <p class="text-dark">{{ job.description }}</p>
+
+        <p><strong>🎯 Minimum CGPA Required:</strong> 
+          <span class="badge bg-warning text-dark">{{ job.min_cgpa }}</span>
+        </p>
+
+        <div class="mt-4">
+          {% if user.is_authenticated and user.profile.user_type == 'student' %}
+            {% if applied %}
+              <div class="alert alert-info text-center">
+                ✅ You have already applied for this job.
+              </div>
+            {% else %}
+              <a class="btn btn-success btn-lg w-100" href="{% url 'apply_job' job.id %}">
+                🚀 Apply Now
+              </a>
+            {% endif %}
+          {% else %}
+            <div class="alert alert-warning text-center">
+              🔑 Please <a href="{% url 'login' %}" class="alert-link">login as a student</a> to apply.
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .job-card {
+    border-radius: 15px;
+    background: #f9f9f9;
+  }
+  .card-title {
+    font-size: 1.8rem;
+  }
+  .btn-success {
+    border-radius: 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+  .btn-success:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  }
+</style>
+
+{% endblock %}

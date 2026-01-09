@@ -1,0 +1,58 @@
+{% extends 'portal/base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-lg border-0 register-card">
+      <div class="card-header bg-success text-white text-center">
+        <h3 class="mb-0">🎓 Student Registration</h3>
+      </div>
+      <div class="card-body p-4">
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <div class="d-grid mt-3">
+            <button class="btn btn-primary btn-lg">✅ Register as Student</button>
+          </div>
+        </form>
+        <p class="text-center mt-3 text-muted">
+          Already have an account?  
+          <a href="{% url 'login' %}" class="fw-bold text-primary">Login</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .register-card {
+    border-radius: 15px;
+    background: #f9f9f9;
+  }
+  .card-header {
+    border-radius: 15px 15px 0 0;
+    font-size: 1.4rem;
+    font-weight: 600;
+  }
+  form p {
+    margin-bottom: 1rem;
+  }
+  label {
+    font-weight: 600;
+    color: #333;
+  }
+  input, select, textarea {
+    border-radius: 8px !important;
+  }
+  .btn-primary {
+    border-radius: 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  }
+</style>
+
+{% endblock %}
